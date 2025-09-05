@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi DOM</title>
+    <style>
+        body{
+            font-family: sans-serif;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+        .completada{
+            text-decoration: line-through;
+            color: gray;
+        }
+        img{
+            width: 100%;
+            max-width: 300px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Trabajo DOM</h1>
+    <p id="descripcion">Trabajo basico con DOM</p>
+    <img id="imagenEjemplo" src="imagen/hola.webp" alt="Ejemplo"/>
+    <br><br>
+    <button onclick="cambiarTexto()">
+        Cambiar descripcion
+    </button>
+    <button onclick="mostrarOcultarImagen()">
+        Mostrar/Ocultar Imagen
+    </button>
+    <br><br>
+    <input type="text" id="inputTexto" placeholder="Escribe aqui">
+    <p id="resultado"></p>
+    <h2>Agregar nuevo texto</h2>
+    <input type="text" id="nuevaTarea" placeholder="Escribe una tarea">
+    <button onclick="agregarTarea()">Agregar texto</button>
+    <ul id="listaTareas"></ul>
+    <script>
+        function cambiarTexto(){
+            document.getElementById("descripcion").innerHTML = "!Descripcion actualizada 👍¡";
+        }
+        function mostrarOcultarImagen(){
+            const img = document.getElementById("imagenEjemplo");
+            img.style.display = (img.style.display === "none")? "block": "none";
+        }
+        document.getElementById("inputTexto").addEventListener("input", function(){
+            const texto = document.getElementById('inputTexto').value;
+            document.getElementById("resultado").innerHTML = texto;
+        });
+        function agregarTarea(){
+            const entrada = document.getElementById("nuevaTarea");
+            const texto = entrada.value.trim();
+            if(texto === ""){
+                alert("El texto esta vacio");
+                return;
+            }
+            const li = document.createElement("li");
+            li.classList.add("tarea");
+            const span = document.createElement("span");
+            span.textContent = texto;
+            const btnEliminar = document.createElement("button");
+            btnEliminar.textContent = "Eliminar";
+            btnEliminar.addEventListener("click", function(){
+                li.remove();
+            });
+            const btnCompletar = document.createElement("button");
+            btnCompletar.textContent = "Completar";
+            btnCompletar.addEventListener("click", function(){
+                span.classList.toggle("completada");
+            });
+            li.appendChild(span);
+            li.appendChild(btnCompletar);
+            li.appendChild(btnEliminar);
+            document.getElementById("listaTareas").appendChild(li);
+            entrada.value ="";
+        }
+    </script>
+</body>
+</html>
